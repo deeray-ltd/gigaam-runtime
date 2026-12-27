@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "wav-sample-app"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.98.0"
+license = "LGPL-3.0-or-later"
+publish = false
+
+[lib]
+path = "lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+gigaam-audio = { path = "../../../crates/audio", optional = true }
+gigaam-primitives = { path = "../../../crates/primitives", optional = true }
+
+[features]
+default = []
+file = ["dep:gigaam-audio", "dep:gigaam-primitives"]
